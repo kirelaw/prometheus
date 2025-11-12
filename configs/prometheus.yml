@@ -7,7 +7,17 @@ scrape_configs:
     scheme: https
     static_configs:
       - targets: ['api-gateway-2-stage.nebusfinance.ru:443']
+    relabel_configs:
+      - source_labels: ['__name__']
+        regex: '(.*)'
+        target_label: '__name__'
+        replacement: 'haron_metrics_$1'
 
   - job_name: 'anketa_prod'
     static_configs:
       - targets: ['90.156.205.245:9100']
+    relabel_configs:
+      - source_labels: ['__name__']
+        regex: '(.*)'
+        target_label: '__name__'
+        replacement: 'nebus_site_metrics_$1'
