@@ -1,0 +1,13 @@
+services:
+  prometheus-collector:
+    build:
+      dockerfile: Dockerfile
+    container_name: prometheus-collector
+    restart: unless-stopped
+    volumes:
+      - prometheus-collector-data:/prometheus
+    ports:
+      - 9090:9090
+
+volumes:
+  prometheus-collector-data:

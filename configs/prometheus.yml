@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'haron_stage'
+    metrics_path: /api/v1/charon/metrics
+    scheme: https
+    static_configs:
+      - targets: ['api-gateway-2-stage.nebusfinance.ru:443']
+
+  - job_name: 'anketa_prod'
+    static_configs:
+      - targets: ['90.156.205.245:9100']
