@@ -9,8 +9,14 @@ scrape_configs:
       - targets: ['api-gateway-2-stage.nebusfinance.ru:443']
 
   - job_name: 'anketa_prod'
+    scheme: https
     static_configs:
-      - targets: ['90.156.205.245:9100']
+      - targets: ['nebusfinance.ru:443']
+
+  - job_name: 'site_prod'
+    scheme: https
+    static_configs:
+      - targets: ['anketa.nebusfinance.ru:443']
   
   - job_name: 'haron_prod'
     metrics_path: /api/v1/charon/metrics
