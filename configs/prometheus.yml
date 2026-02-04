@@ -23,3 +23,12 @@ scrape_configs:
     scheme: https
     static_configs:
       - targets: ['api-gateway-2.nebusfinance.ru:443']
+
+  - job_name: 'yandex-managed-postgresql'
+    scrape_interval: 1m
+    metrics_path: "/metrics/managed-postgresql"
+    static_configs:
+      - targets: ['90.156.204.132:9000']
+        labels:
+          cluster: 'c9qtmqmnbmkqhpgrjoa8'
+          source: 'yandex-cloud'
