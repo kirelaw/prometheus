@@ -1,0 +1,12 @@
+# Yandex Cloud Prometheus Exporter (Managed PostgreSQL и др.)
+# Запуск: задать YC_FOLDER_ID и YC_TOKEN в .env или через refresh-token.sh
+services:
+  yandex-exporter:
+    image: kennyopennix/prometheus-exporter-yandex-cloud:latest
+    container_name: yandex-exporter
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      YC_FOLDER_ID: "${YC_FOLDER_ID}"
+      YC_TOKEN: "${YC_TOKEN}"
