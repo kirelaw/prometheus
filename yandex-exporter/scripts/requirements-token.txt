@@ -1,0 +1,4 @@
+# Для get_iam_token.py (получение IAM-токена по ключу SA)
+# Установка на сервере: pip3 install --user -r requirements-token.txt
+pyjwt[crypto]>=2.0
+requests>=2.25
