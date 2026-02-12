@@ -20,16 +20,16 @@ deploy:
 
 # Деплой Yandex Cloud Prometheus Exporter на сервер мониторинга.
 # Требует в GitLab: Settings → CI/CD → Variables → YANDEX_EXPORTER_SSH_KEY (приватный ключ, тип Variable, Protected).
+# Используется scp (без rsync), т.к. shell-раннер обычно не имеет rsync.
 deploy-exporter:
   stage: deploy
-  image: instrumentisto/rsync-ssh:alpine
   before_script:
     - mkdir -p ~/.ssh
     - echo "$YANDEX_EXPORTER_SSH_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H "$YANDEX_EXPORTER_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
   script:
-    - rsync -avz --exclude '.env' --exclude 'yc-sa-key.json' -e ssh yandex-exporter/ "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}:~/yandex-exporter/"
+    - scp -r -o StrictHostKeyChecking=no yandex-exporter "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}:~/"
     - ssh "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}" "cd ~/yandex-exporter && docker compose up -d --force-recreate"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
