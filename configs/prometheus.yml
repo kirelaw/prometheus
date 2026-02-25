@@ -32,3 +32,9 @@ scrape_configs:
         labels:
           cluster: 'c9qtmqmnbmkqhpgrjoa8'
           source: 'yandex-cloud'
+
+  - job_name: 'luna-auth'
+    scheme: https
+    metrics_path: /auth/metrics
+    static_configs:
+      - targets: ['d1-luna.nebusfinance.ru']
