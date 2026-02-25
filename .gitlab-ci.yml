@@ -30,6 +30,6 @@ deploy-exporter:
     - ssh-keyscan -H "$YANDEX_EXPORTER_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
   script:
     - scp -r -o StrictHostKeyChecking=no yandex-exporter "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}:~/"
-    - ssh "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}" "cd ~/yandex-exporter && docker compose up -d --force-recreate"
+    - ssh "${YANDEX_EXPORTER_USER}@${YANDEX_EXPORTER_HOST}" "cd ~/yandex-exporter && if [ -x ./refresh-token.sh ]; then ./refresh-token.sh; else docker compose up -d --force-recreate; fi"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
